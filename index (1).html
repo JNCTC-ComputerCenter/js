@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JNCTC COMPUTER CENTRE</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: skyblue;
+        }
+
+        .top {
+            background-color: yellow;
+            color: red;
+            font-size: 40px;
+            box-shadow: 0px 3px 4px black;
+            height: 50px;
+            font-weight: bold;
+            border: 2px solid black;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        main {
+            width: 65%;
+            height: 550px;
+            box-shadow: 0px 0px 10px gray;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0;
+            border: 5px solid rgb(0, 0, 0);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transition: 1s;
+        }
+
+        .nav {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .nav button {
+            font-size: 20px;
+            padding: 5px 20px;
+            cursor: pointer;
+            background-color: rgb(39, 211, 5);
+            box-shadow: 0px 0px 10px gray;
+            color: black;
+            font-weight: bold;
+            margin-left: 20PX;
+            border-radius: 20px;
+            margin-top: -10px;
+        }
+
+        .nav button:hover {
+            background-color: black;
+            color: rgb(39, 211, 5);
+        }
+
+        .fott {
+            background-color: rgb(226, 212, 144);
+            color: rgb(0, 0, 0);
+            font-size: 20px;
+            box-shadow: 0px 3px 4px black;
+            /* height: 50px; */
+            font-weight: bold;
+            border: 2px solid black;
+            position: absolute;
+            bottom: 0;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <p behavior="alternate" direction="right" class="top">Jawaharlal Nehru Youth Computer Training Center
+    </p>
+    <!-- <h1>Contact us : 8637818274/8972590105</h1> -->
+    <main>
+
+        <img src="download (1).jpg" alt="" class="slide">
+        <img src="application.jpg" alt="" class="slide">
+        <img src="classroom.jpg" alt="" class="slide">
+        <img src="exam.jpg" alt="" class="slide">
+        <img src="smartboard.jpg" alt="" class="slide">
+        <img src="IMG_4355.JPG" alt="" class="slide">
+        <img src="rr.jpg" alt="" class="slide">
+
+    </main>
+    <div class="nav">
+        <button onclick="prev()">Prev</button>
+        <button onclick="Next()">Next</button>
+    </div>
+    <marquee scrolldelay="100" class="fott">জওহরলাল নেহেরু যুব কম্পিউটার প্রশিক্ষণ কেন্দ্র (JNCTC) আমাদের ঠিকানা
+        -নিচু
+        চম্পাহাটি (KPC GIRLS HIGH স্কুল এর সন্নিকটে ) , নিমতলা ,পূর্ব বর্ধমান ,৭১৩৫১৯ যোগাযোগ -৮৬৩৭৮১৮২৭৪ / ৮৯৭২৫৯০১০৫
+    </marquee>
+</body>
+<script>
+    const slides = document.querySelectorAll(".slide")
+    var counter = 0;
+    // console.log(slides)
+    slides.forEach(
+        (slide, index) => {
+            slide.style.left = `${index * 100}%`
+            // slide.style.bottom = `${index * 100}%`
+        }
+    )
+    const Next = () => {
+        counter++
+        slideImage()
+    }
+    const prev = () => {
+        counter--
+        slideImage()
+    }
+    const slideImage = () => {
+        slides.forEach(
+            (slide) => {
+                slide.style.transform = `translateX(-${counter * 100}%)`
+                // slide.style.transform = `translateY(${counter*100}%)`
+            }
+        )
+
+    }
+</script>
+
+</html>
